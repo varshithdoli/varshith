@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "title": "TheBookCycle",
+    "description": "A platform designed to promote sustainable book sharing and reuse. Users can donate, exchange, or request books within a community, reducing waste and encouraging knowledge sharing.",
+    "techStack": ["HTML", "CSS", "JavaScript", "Node.js", "React"],
+    "features": [
+      "Book listing and exchange system",
+      "User interaction for sharing resources",
+      "Read Free Licensed Books online"
+    ],
+    "githubLink": "https://github.com/varshithdoli/TheBookCycle",
+    "liveLink": "",
+    "image": "/projects/thebookcycle.png"
+  },
+  {
+    "id": 2,
+    "title": "News Sentiment Analyzer",
+    "description": "An AI-based system that gathers news articles and classifies sentiment (positive, negative, neutral) using NLP techniques. Helps users understand public opinion trends and media bias.",
+    "techStack": ["Python", "NLP", "Scikit-learn", "Machine Learning"],
+    "features": [
+      "Text preprocessing and feature extraction",
+      "Sentiment classification model",
+      "Real-time or dataset-based analysis"
+    ],
+    "githubLink": "https://github.com/varshithdoli/newssentimentanalyzer",
+    "liveLink": "",
+    "image": "/projects/sentiment.png"
+  },
+  {
+    "id": 3,
+    "title": "Urban Defence",
+    "description": "A smart system project focused on enhancing urban safety and defence mechanisms. Uses real-time monitoring, alert systems, and predictive analytics for public safety.",
+    "techStack": ["Python", "Web Technologies", "Computer Vision"],
+    "features": [
+      "Urban monitoring concept",
+      "Safety alert or analysis system",
+      "Smart city-oriented approach"
+    ],
+    "githubLink": "https://github.com/varshithdoli/urbandefence",
+    "liveLink": "",
+    "image": "/projects/urbandefence.png"
+  },
+  {
+    "id": 4,
+    "title": "RTSR - Gesture to Speech",
+    "description": "A gesture-to-speech conversion project designed to assist people with speech and hearing impairments by translating hand gestures into audible speech in real time.",
+    "techStack": ["Python", "Computer Vision", "Machine Learning", "Web"],
+    "features": [
+      "Real-time gesture recognition",
+      "Dynamic and static gesture detection",
+      "Converts gestures into speech output",
+      "Improves accessibility for differently-abled users"
+    ],
+    "githubLink": "https://github.com/varshithdoli/rtsr",
+    "liveLink": "",
+    "image": "/projects/rtsr.png"
+  }
+]

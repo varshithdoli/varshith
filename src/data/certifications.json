@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Micro-Certification – Welcome to ServiceNow",
+    "issuer": "ServiceNow",
+    "date": "",
+    "description": "Learned the basics of the ServiceNow platform, including workflows, automation, and enterprise IT service management.",
+    "credentialLink": "https://drive.google.com/file/d/10vGdCnf2wa4g8HpCuLYjpCJ6po0j_l_D/view"
+  },
+  {
+    "id": 2,
+    "name": "Technology Job Simulation",
+    "issuer": "Deloitte",
+    "date": "August 2025",
+    "description": "Gained hands-on experience in coding and development through real-world simulation tasks, improving practical problem-solving skills.",
+    "credentialLink": "https://drive.google.com/file/d/12BKGrJcnfkcFeAHqxeGbydkxwxsZuahr/view"
+  },
+  {
+    "id": 3,
+    "name": "HackForge 2026 – Certificate of Appreciation",
+    "issuer": "CMR Institute of Technology",
+    "date": "March 05–07, 2026",
+    "description": "Participated in a 48-hour national-level hackathon, showcasing innovation, teamwork, and strong problem-solving abilities.",
+    "credentialLink": "https://drive.google.com/file/d/1SzNVbZhBFgU4kPHCXXvPogLn_EEv2hb2/view"
+  },
+  {
+    "id": 4,
+    "name": "PRAVESHIKA Scout Training Course",
+    "issuer": "Hindustan Scouts and Guides",
+    "date": "June 30 – July 13, 2025",
+    "description": "Completed scout training focused on discipline, leadership, teamwork, and community service with a PASS grade.",
+    "credentialLink": "https://drive.google.com/file/d/1XU8h3GDkWjE7hugWVoKklrrYZI-NAPa7/view"
+  },
+  {
+    "id": 5,
+    "name": "Generative AI Course (45 Hours)",
+    "issuer": "Google Cloud (via L4G)",
+    "date": "March 2026",
+    "description": "Learned Generative AI concepts and tools, earning 22 skill badges across beginner, advanced, and AI leadership tracks.",
+    "credentialLink": "https://drive.google.com/file/d/1KfMCaszBPOzgam77kMzCgugEr7jo2Dam/view"
+  },
+  {
+    "id": 6,
+    "name": "Salesforce Certified Agentforce Specialist",
+    "issuer": "Salesforce",
+    "date": "",
+    "description": "Gained knowledge of AI-driven customer service tools and automation using Salesforce Agentforce platform.",
+    "credentialLink": "https://drive.google.com/file/d/1KfXE5da39GYhj7vFR07PbAg-7UXBY6SA/view"
+  }
+]

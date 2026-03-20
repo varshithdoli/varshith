@@ -1,0 +1,41 @@
+{
+  "experience": [
+    {
+      "id": 1,
+      "role": "Full Stack Developer Intern",
+      "organization": "EvolveX",
+      "duration": "2026 - Present",
+      "description": "Selected among 17 teams out of 95 through a competitive hackathon. Building real AI-driven products and full stack applications that solve real-world problems."
+    },
+    {
+      "id": 2,
+      "role": "Unit Member / Volunteer",
+      "organization": "Hindustan Scouts and Guides",
+      "duration": "",
+      "description": "Organized and participated in multiple events, contributing to planning, coordination, and teamwork."
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "degree": "B.Tech (CSE - AIML)",
+      "institution": "CMR Institute of Technology",
+      "duration": "2023 - Present",
+      "score": ""
+    },
+    {
+      "id": 2,
+      "degree": "Intermediate",
+      "institution": "Sri Chaitanya Junior College",
+      "duration": "",
+      "score": "917"
+    },
+    {
+      "id": 3,
+      "degree": "Schooling",
+      "institution": "Maharshi Vidyalaya",
+      "duration": "",
+      "score": "10 GPA"
+    }
+  ]
+}

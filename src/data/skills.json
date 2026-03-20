@@ -1,0 +1,24 @@
+{
+  "categories": [
+    {
+      "name": "Languages",
+      "icon": "FaCode",
+      "skills": ["C", "Java", "Python"]
+    },
+    {
+      "name": "Web Technologies",
+      "icon": "FaGlobe",
+      "skills": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "Databases",
+      "icon": "FaDatabase",
+      "skills": ["MySQL"]
+    },
+    {
+      "name": "Tools & Others",
+      "icon": "FaTools",
+      "skills": ["Git & GitHub", "Team Management", "Leadership", "Problem Solving"]
+    }
+  ]
+}
