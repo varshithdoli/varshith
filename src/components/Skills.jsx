@@ -1,50 +1,72 @@
-import { motion } from 'framer-motion';
-import { FaCode, FaGlobe, FaDatabase, FaTools } from 'react-icons/fa';
+import { useState, useEffect } from 'react';
 import SectionWrapper from './ui/SectionWrapper';
 import AnimatedSection from './ui/AnimatedSection';
-import skillsData from '../data/skills.json';
+import { fetchSkills } from '../api/client';
 
-const iconMap = {
-  FaCode: <FaCode />,
-  FaGlobe: <FaGlobe />,
-  FaDatabase: <FaDatabase />,
-  FaTools: <FaTools />,
+const fallbackSkills = {
+  Languages: ['Python', 'JavaScript', 'Java', 'C'],
+  Frameworks: ['React', 'Node.js', 'Express', 'Tailwind CSS'],
+  'AI/ML': ['TensorFlow', 'OpenCV', 'NLP', 'CNN'],
+  Tools: ['Git', 'MongoDB', 'Firebase', 'VS Code'],
 };
 
 export default function Skills() {
-  return (
-    <SectionWrapper id="skills" title="Skills & Technologies" subtitle="Technologies and tools I work with">
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {skillsData.categories.map((category, catIndex) => (
-          <AnimatedSection key={category.name} delay={catIndex * 0.1}>
-            <div className="h-full bg-bg-card rounded-2xl border border-border p-6 hover:border-primary/50 transition-all duration-300 group">
-              {/* Category Header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-primary/10 rounded-xl text-primary text-xl group-hover:bg-primary/20 transition-colors">
-                  {iconMap[category.icon]}
-                </div>
-                <h3 className="text-lg font-bold text-text-primary">{category.name}</h3>
-              </div>
+  const [grouped, setGrouped] = useState(fallbackSkills);
+  const [active, setActive] = useState(null);
 
-              {/* Skills List */}
-              <div className="space-y-3">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skill}
-                    className="flex items-center gap-3 p-3 bg-bg-dark/50 rounded-xl hover:bg-primary/5 transition-all duration-300 group/skill"
-                    whileHover={{ x: 5 }}
-                  >
-                    <div className="w-2 h-2 rounded-full bg-secondary group-hover/skill:bg-primary transition-colors" />
-                    <span className="text-text-secondary group-hover/skill:text-text-primary transition-colors font-medium text-sm">
-                      {skill}
-                    </span>
-                  </motion.div>
-                ))}
+  useEffect(() => {
+    fetchSkills().then(skills => {
+      if (skills && skills.length > 0) {
+        const g = {};
+        skills.forEach(s => {
+          if (!g[s.category]) g[s.category] = [];
+          g[s.category].push(s.name);
+        });
+        setGrouped(g);
+      }
+    }).catch(() => {});
+  }, []);
+
+  const categories = Object.keys(grouped);
+
+  useEffect(() => {
+    if (categories.length > 0 && !active) setActive(categories[0]);
+  }, [categories]);
+
+  return (
+    <SectionWrapper id="skills" title="Skills" subtitle="Technologies I work with">
+      {/* Category Tabs */}
+      <AnimatedSection>
+        <div className="flex flex-wrap justify-center gap-3 mb-10">
+          {categories.map(cat => (
+            <button key={cat} onClick={() => setActive(cat)}
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                active === cat
+                  ? 'bg-primary text-white shadow-lg shadow-primary/25'
+                  : 'bg-bg-card text-text-secondary border border-border hover:border-primary/50 hover:text-primary'
+              }`}>
+              {cat}
+            </button>
+          ))}
+        </div>
+      </AnimatedSection>
+
+      {/* Skills Grid */}
+      <AnimatedSection>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-4xl mx-auto">
+          {(grouped[active] || []).map((skill, i) => (
+            <div key={i}
+              className="group flex flex-col items-center gap-2 p-4 bg-bg-card rounded-xl border border-border hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+                {skill.slice(0, 2).toUpperCase()}
               </div>
+              <span className="text-sm text-text-secondary group-hover:text-text-primary transition-colors font-medium text-center">
+                {skill}
+              </span>
             </div>
-          </AnimatedSection>
-        ))}
-      </div>
+          ))}
+        </div>
+      </AnimatedSection>
     </SectionWrapper>
   );
 }

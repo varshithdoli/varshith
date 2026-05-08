@@ -1,81 +1,69 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaRocket, FaTrophy, FaUsers } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import SectionWrapper from './ui/SectionWrapper';
 import AnimatedSection from './ui/AnimatedSection';
+import Badge from './ui/Badge';
+import { fetchProjects } from '../api/client';
 
 export default function Featured() {
+  const [projects, setProjects] = useState([]);
+
+  useEffect(() => {
+    fetchProjects({ status: 'published', featured: 'true' }).then(data => {
+      setProjects((data || []).slice(0, 3));
+    }).catch(() => {});
+  }, []);
+
+  if (projects.length === 0) return null;
+
   return (
-    <section className="py-20 px-4 relative overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute inset-0 bg-gradient-to-b from-bg-dark via-primary/[0.03] to-bg-dark" />
-
-      <div className="max-w-4xl mx-auto relative z-10">
-        <AnimatedSection>
-          <motion.div
-            className="relative rounded-3xl overflow-hidden"
-            whileHover={{ scale: 1.01 }}
-            transition={{ duration: 0.3 }}
-          >
-            {/* Gradient border effect */}
-            <div className="absolute -inset-[1px] bg-gradient-to-r from-primary via-secondary to-primary rounded-3xl opacity-50" />
-
-            <div className="relative bg-bg-card rounded-3xl p-8 md:p-12">
-              {/* Label */}
-              <div className="flex items-center gap-2 mb-6">
-                <FaRocket className="text-secondary" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-secondary">
-                  The One That Started It All
-                </span>
-              </div>
-
-              {/* Heading */}
-              <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
-                EvolveX{' '}
-                <span className="gradient-text">Internship</span>
-              </h2>
-
-              {/* Story */}
-              <p className="text-text-secondary text-lg leading-relaxed mb-8 max-w-2xl">
-                95 teams competed. Only 17 were selected. My team made the cut. Through a
-                competitive hackathon, we built something the judges truly believed in — and
-                that opened the door to building real AI-driven products that solve real-world
-                problems.
-              </p>
-
-              {/* Stats row */}
-              <div className="grid grid-cols-3 gap-4 mb-8">
-                <div className="text-center p-4 bg-bg-dark/50 rounded-xl border border-border">
-                  <div className="flex justify-center mb-2">
-                    <FaTrophy className="text-primary text-xl" />
-                  </div>
-                  <p className="text-2xl font-bold text-text-primary">17/95</p>
-                  <p className="text-xs text-text-muted mt-1">Teams Selected</p>
+    <SectionWrapper id="featured" title="Featured Work" subtitle="Highlighted projects">
+      <div className="space-y-16">
+        {projects.map((project, i) => (
+          <AnimatedSection key={project._id || i}>
+            <div className={`grid md:grid-cols-2 gap-8 items-center ${i % 2 === 1 ? 'md:direction-rtl' : ''}`}>
+              {/* Image */}
+              <motion.div whileHover={{ scale: 1.02 }} className={`relative group ${i % 2 === 1 ? 'md:order-2' : ''}`}>
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
+                <div className="relative rounded-2xl overflow-hidden bg-bg-card border border-border aspect-video">
+                  {project.image ? (
+                    <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
+                      <span className="text-6xl font-bold gradient-text">{project.title?.charAt(0)}</span>
+                    </div>
+                  )}
                 </div>
-                <div className="text-center p-4 bg-bg-dark/50 rounded-xl border border-border">
-                  <div className="flex justify-center mb-2">
-                    <FaRocket className="text-secondary text-xl" />
-                  </div>
-                  <p className="text-2xl font-bold text-text-primary">Full Stack</p>
-                  <p className="text-xs text-text-muted mt-1">Developer Intern</p>
-                </div>
-                <div className="text-center p-4 bg-bg-dark/50 rounded-xl border border-border">
-                  <div className="flex justify-center mb-2">
-                    <FaUsers className="text-primary-light text-xl" />
-                  </div>
-                  <p className="text-2xl font-bold text-text-primary">AI Products</p>
-                  <p className="text-xs text-text-muted mt-1">Building Real Solutions</p>
-                </div>
-              </div>
+              </motion.div>
 
-              {/* Quote */}
-              <div className="border-l-2 border-primary/50 pl-4">
-                <p className="text-text-muted italic">
-                  "Pressure creates diamonds. And great teams make all the difference."
-                </p>
+              {/* Content */}
+              <div className={`space-y-4 ${i % 2 === 1 ? 'md:order-1 md:text-right' : ''}`}>
+                <span className="text-primary text-sm font-medium">{project.category}</span>
+                <h3 className="text-2xl md:text-3xl font-bold text-text-primary">{project.title}</h3>
+                <p className="text-text-secondary leading-relaxed">{project.shortDescription || project.fullDescription}</p>
+                {project.techStack?.length > 0 && (
+                  <div className={`flex flex-wrap gap-2 ${i % 2 === 1 ? 'md:justify-end' : ''}`}>
+                    {project.techStack.map((t, j) => <Badge key={j} text={t} />)}
+                  </div>
+                )}
+                <div className={`flex items-center gap-4 pt-2 ${i % 2 === 1 ? 'md:justify-end' : ''}`}>
+                  <a href={project.githubLink} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-text-secondary hover:text-primary transition-colors font-medium">
+                    <FaGithub size={18} /> GitHub
+                  </a>
+                  {project.liveLink && (
+                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-text-secondary hover:text-secondary transition-colors font-medium">
+                      <FaExternalLinkAlt size={14} /> Live Demo
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </motion.div>
-        </AnimatedSection>
+          </AnimatedSection>
+        ))}
       </div>
-    </section>
+    </SectionWrapper>
   );
 }

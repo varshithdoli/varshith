@@ -1,82 +1,51 @@
-import { FaBriefcase, FaGraduationCap } from 'react-icons/fa';
+import { useState, useEffect } from 'react';
 import SectionWrapper from './ui/SectionWrapper';
 import AnimatedSection from './ui/AnimatedSection';
-import experienceData from '../data/experience.json';
-
-function TimelineItem({ item, type, index }) {
-  const isEducation = type === 'education';
-
-  return (
-    <AnimatedSection delay={index * 0.15} direction={index % 2 === 0 ? 'left' : 'right'}>
-      <div className="relative flex items-start gap-6 group">
-        {/* Timeline dot & line */}
-        <div className="flex flex-col items-center shrink-0">
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-            isEducation ? 'bg-secondary/15 text-secondary' : 'bg-primary/15 text-primary'
-          } group-hover:scale-110 transition-transform duration-300`}>
-            {isEducation ? <FaGraduationCap size={20} /> : <FaBriefcase size={20} />}
-          </div>
-          <div className="w-0.5 h-full bg-border mt-3" />
-        </div>
-
-        {/* Content Card */}
-        <div className="flex-1 pb-10">
-          <div className="bg-bg-card rounded-2xl border border-border p-6 hover:border-primary/50 transition-all duration-300">
-            <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
-              <div>
-                <h3 className="text-lg font-bold text-text-primary">
-                  {isEducation ? item.degree : item.role}
-                </h3>
-                <p className={`font-medium ${isEducation ? 'text-secondary' : 'text-primary'}`}>
-                  {isEducation ? item.institution : item.organization}
-                </p>
-              </div>
-              {(item.duration || item.score) && (
-                <div className="text-right">
-                  {item.duration && (
-                    <span className="inline-block px-3 py-1 bg-bg-dark rounded-lg text-xs text-text-muted font-medium">
-                      {item.duration}
-                    </span>
-                  )}
-                  {item.score && (
-                    <p className="text-sm text-text-secondary mt-1">Score: {item.score}</p>
-                  )}
-                </div>
-              )}
-            </div>
-            {item.description && (
-              <p className="text-text-secondary text-sm leading-relaxed">{item.description}</p>
-            )}
-          </div>
-        </div>
-      </div>
-    </AnimatedSection>
-  );
-}
+import Badge from './ui/Badge';
+import { fetchExperience } from '../api/client';
 
 export default function Experience() {
-  return (
-    <SectionWrapper id="experience" title="Experience & Education" subtitle="My professional journey and academic background">
-      <div className="max-w-3xl mx-auto">
-        {/* Experience */}
-        {experienceData.experience.length > 0 && (
-          <div className="mb-12">
-            <h3 className="text-xl font-bold text-text-primary mb-8 flex items-center gap-3">
-              <FaBriefcase className="text-primary" /> Experience
-            </h3>
-            {experienceData.experience.map((item, i) => (
-              <TimelineItem key={item.id} item={item} type="experience" index={i} />
-            ))}
-          </div>
-        )}
+  const [items, setItems] = useState([]);
 
-        {/* Education */}
-        <div>
-          <h3 className="text-xl font-bold text-text-primary mb-8 flex items-center gap-3">
-            <FaGraduationCap className="text-secondary" /> Education
-          </h3>
-          {experienceData.education.map((item, i) => (
-            <TimelineItem key={item.id} item={item} type="education" index={i} />
+  useEffect(() => {
+    fetchExperience().then(d => setItems(d || [])).catch(() => {});
+  }, []);
+
+  if (items.length === 0) return null;
+
+  return (
+    <SectionWrapper id="experience" title="Experience" subtitle="My professional journey">
+      <div className="max-w-3xl mx-auto">
+        <div className="relative border-l-2 border-primary/30 ml-4 md:ml-0 md:border-l-0">
+          {items.map((exp, i) => (
+            <AnimatedSection key={exp._id || i} delay={i * 0.1}>
+              <div className="relative pl-8 md:pl-0 pb-10 last:pb-0">
+                {/* Timeline dot */}
+                <div className="absolute left-[-9px] md:left-auto md:right-full md:mr-6 top-1 w-4 h-4 rounded-full bg-primary border-4 border-bg-dark" />
+
+                <div className="bg-bg-card rounded-xl border border-border p-6 hover:border-primary/50 transition-all duration-300">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+                    <div>
+                      <h3 className="text-lg font-bold text-text-primary">{exp.role}</h3>
+                      {exp.company && <p className="text-primary font-medium text-sm">{exp.company}</p>}
+                    </div>
+                    <div className="text-right">
+                      <span className="text-xs text-text-muted">{exp.startDate} — {exp.endDate || 'Present'}</span>
+                      {exp.type && <span className="block text-xs text-primary capitalize mt-1">{exp.type}</span>}
+                    </div>
+                  </div>
+
+                  {exp.description && <p className="text-text-secondary text-sm mb-3">{exp.description}</p>}
+                  {exp.impact && <p className="text-secondary text-sm font-medium mb-3">📈 {exp.impact}</p>}
+
+                  {exp.techStack?.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {exp.techStack.map((t, j) => <Badge key={j} text={t} />)}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </AnimatedSection>
           ))}
         </div>
       </div>
