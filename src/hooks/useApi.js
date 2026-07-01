@@ -26,6 +26,8 @@ export default function useApi(fetchFn, defaultValue = null, deps = []) {
     };
     load();
     return () => { cancelled = true; };
+  // Dependency list is provided by the caller so this generic hook can be reused.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
   return { data, loading, error, setData };

@@ -31,7 +31,7 @@ const ProjectSchema = new mongoose.Schema({
   },
   image: {
     type: String,
-    required: [true, 'Project image is required'],
+    default: null,
   },
   category: {
     type: String,

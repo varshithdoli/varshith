@@ -1,97 +1,74 @@
 import { useState, useEffect } from 'react';
-import { FaGithub, FaLinkedin, FaHeart, FaArrowUp } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { fetchAbout } from '../api/client';
+import { aboutFallback } from '../data/staticContent';
 
-const navLinks = [
-  { name: 'Home', to: 'hero' },
-  { name: 'About', to: 'about' },
-  { name: 'Skills', to: 'skills' },
-  { name: 'Projects', to: 'projects' },
-  { name: 'Experience', to: 'experience' },
-  { name: 'Contact', to: 'contact' },
-];
 
-const fallback = {
-  tagline: 'AI/ML Enthusiast | Full Stack Developer',
-  email: 'dolivarshith01@gmail.com',
-  github: 'https://github.com/varshithdoli',
-  linkedin: 'https://www.linkedin.com/in/varshith-doli-a85286291/',
-};
 
 export default function Footer() {
-  const [about, setAbout] = useState(fallback);
+  const [about, setAbout] = useState(aboutFallback);
 
   useEffect(() => {
-    fetchAbout().then(d => { if (d) setAbout({ ...fallback, ...d }); }).catch(() => {});
+    fetchAbout().then(d => { if (d) setAbout({ ...aboutFallback, ...d }); }).catch(() => {});
   }, []);
 
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
-    <footer className="relative bg-bg-card/50 border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16">
-        <div className="grid md:grid-cols-3 gap-12">
-          {/* Brand */}
-          <div>
-            <button onClick={() => scrollTo('hero')} className="text-2xl font-bold cursor-pointer mb-4 block">
-              <span className="gradient-text">&lt;VD</span>
-              <span className="text-text-primary"> /&gt;</span>
-            </button>
-            <p className="text-text-secondary text-sm leading-relaxed max-w-xs">
-              {about.tagline}. Building impactful real-world applications.
-            </p>
-          </div>
+    <footer className="glass-nav py-16" style={{ marginTop: 'var(--space-24)', borderTop: '1px solid var(--glass-border)' }}>
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-8 px-6 md:flex-row md:justify-between md:px-16">
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.to}>
-                  <button onClick={() => scrollTo(link.to)} className="text-text-secondary hover:text-primary transition-colors text-sm cursor-pointer">
-                    {link.name}
-                  </button>
-                </li>
-              ))}
-              <li>
-                <Link to="/blog" className="text-text-secondary hover:text-primary transition-colors text-sm">Blog</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Connect */}
-          <div>
-            <h4 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-4">Connect</h4>
-            <div className="flex gap-3 mb-4">
-              <a href={about.github || fallback.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                className="p-3 bg-bg-dark border border-border rounded-xl text-text-secondary hover:text-primary hover:border-primary/50 transition-all">
-                <FaGithub size={18} />
-              </a>
-              <a href={about.linkedin || fallback.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                className="p-3 bg-bg-dark border border-border rounded-xl text-text-secondary hover:text-primary hover:border-primary/50 transition-all">
-                <FaLinkedin size={18} />
-              </a>
-            </div>
-            <p className="text-text-muted text-sm">{about.email || fallback.email}</p>
-          </div>
+        {/* Logo */}
+        <div
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: '28px',
+            lineHeight: '36px',
+            fontWeight: 700,
+            color: 'var(--text-primary)',
+            letterSpacing: '-0.01em',
+          }}
+        >
+          VD
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-text-muted text-sm flex items-center gap-1">
-            © {new Date().getFullYear()} Varshith Doli. Made with <FaHeart className="text-red-400 text-xs" /> and React
-          </p>
-          <button onClick={scrollToTop} className="flex items-center gap-2 text-sm text-text-muted hover:text-primary transition-colors cursor-pointer">
-            <FaArrowUp size={12} /> Back to top
-          </button>
+        {/* Copyright */}
+        <div className="text-center text-[14px] md:text-left" style={{ color: 'var(--text-tertiary)' }}>
+          © {new Date().getFullYear()} Varshith Doli. Designed for Creative Excellence.
         </div>
+
+        {/* Social Links */}
+        <ul className="mt-4 flex gap-8 md:mt-0"
+            style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <li>
+            <a href={about.github || aboutFallback.github} target="_blank" rel="noopener noreferrer"
+               className="transition-colors duration-300"
+               style={{ color: 'var(--text-secondary)' }}
+               onMouseEnter={e => e.target.style.color = 'var(--primary)'}
+               onMouseLeave={e => e.target.style.color = 'var(--text-secondary)'}>
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href={about.linkedin || aboutFallback.linkedin} target="_blank" rel="noopener noreferrer"
+               className="transition-colors duration-300"
+               style={{ color: 'var(--text-secondary)' }}
+               onMouseEnter={e => e.target.style.color = 'var(--primary)'}
+               onMouseLeave={e => e.target.style.color = 'var(--text-secondary)'}>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <Link to="/blog"
+               className="transition-colors duration-300"
+               style={{ color: 'var(--text-secondary)' }}
+               onMouseEnter={e => e.target.style.color = 'var(--primary)'}
+               onMouseLeave={e => e.target.style.color = 'var(--text-secondary)'}>
+              Blog
+            </Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );

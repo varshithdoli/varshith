@@ -18,7 +18,7 @@ export default function BlogPost() {
   }, [slug]);
 
   return (
-    <div className="min-h-screen bg-bg-dark text-text-primary">
+    <div className="page-shell min-h-screen bg-bg-dark text-text-primary">
       <Navbar />
       <main className="max-w-3xl mx-auto px-4 pt-28 pb-16">
         <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-primary transition-colors mb-6">
@@ -36,12 +36,12 @@ export default function BlogPost() {
         ) : (
           <article>
             {blog.coverImage && (
-              <div className="rounded-2xl overflow-hidden mb-8 aspect-video">
+              <div className="glass-panel rounded-2xl overflow-hidden mb-8 aspect-video p-2">
                 <img src={blog.coverImage} alt={blog.title} className="w-full h-full object-cover" />
               </div>
             )}
 
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">{blog.title}</h1>
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 tracking-[-0.04em] gradient-text text-glow">{blog.title}</h1>
 
             <div className="flex items-center gap-4 text-sm text-text-muted mb-2">
               <span className="flex items-center gap-1"><FaClock size={12} /> {blog.readTime || 1} min read</span>

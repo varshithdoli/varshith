@@ -2,44 +2,58 @@ import { useState, useEffect } from 'react';
 import { FaCode, FaProjectDiagram, FaCertificate, FaGraduationCap } from 'react-icons/fa';
 import SectionWrapper from './ui/SectionWrapper';
 import AnimatedSection from './ui/AnimatedSection';
-import { fetchAbout } from '../api/client';
-
-const fallback = {
-  name: 'Varshith Doli',
-  tagline: 'AI/ML Enthusiast | Full Stack Developer | Problem Solver',
-  intro: 'A driven B.Tech student with strong analytical and problem-solving skills, hands-on experience in AI/ML and web development, and a passion for building impactful real-world applications.',
-  profileImage: null,
-};
-
-const stats = [
-  { icon: <FaProjectDiagram />, value: '4+', label: 'Projects' },
-  { icon: <FaCertificate />, value: '6+', label: 'Certifications' },
-  { icon: <FaCode />, value: '6+', label: 'Technologies' },
-  { icon: <FaGraduationCap />, value: 'B.Tech', label: 'CSE-AIML' },
-];
+import SpotlightCard from './ui/SpotlightCard';
+import { fetchAbout, fetchProjects, fetchCertifications, fetchSkills } from '../api/client';
+import { aboutFallback, projectFallback, certificationFallback, skillsFallback } from '../data/staticContent';
 
 export default function About() {
-  const [about, setAbout] = useState(fallback);
+  const [about, setAbout] = useState(aboutFallback);
   const [imgError, setImgError] = useState(false);
+  const [stats, setStats] = useState([
+    { icon: <FaProjectDiagram />, value: `${projectFallback.length}+`, label: 'Projects' },
+    { icon: <FaCertificate />, value: `${certificationFallback.length}+`, label: 'Certifications' },
+    { icon: <FaCode />, value: `${new Set(skillsFallback.map(s => s.category)).size}+`, label: 'Technologies' },
+    { icon: <FaGraduationCap />, value: 'B.Tech', label: 'CSE-AIML' },
+  ]);
 
   useEffect(() => {
-    fetchAbout().then(d => { if (d) setAbout({ ...fallback, ...d, name: 'Varshith Doli' }); }).catch(() => {});
+    fetchAbout().then(d => { if (d) setAbout({ ...aboutFallback, ...d, name: aboutFallback.name }); }).catch(() => {});
+
+    // Fetch live counts
+    Promise.allSettled([
+      fetchProjects({ status: 'published' }),
+      fetchCertifications(),
+      fetchSkills(),
+    ]).then(([projectsRes, certsRes, skillsRes]) => {
+      const pCount = projectsRes.status === 'fulfilled' && projectsRes.value?.length > 0 ? projectsRes.value.length : projectFallback.length;
+      const cCount = certsRes.status === 'fulfilled' && certsRes.value?.length > 0 ? certsRes.value.length : certificationFallback.length;
+      const sCount = skillsRes.status === 'fulfilled' && skillsRes.value?.length > 0
+        ? new Set(skillsRes.value.map(s => s.category)).size
+        : new Set(skillsFallback.map(s => s.category)).size;
+
+      setStats([
+        { icon: <FaProjectDiagram />, value: `${pCount}+`, label: 'Projects' },
+        { icon: <FaCertificate />, value: `${cCount}+`, label: 'Certifications' },
+        { icon: <FaCode />, value: `${sCount}+`, label: 'Technologies' },
+        { icon: <FaGraduationCap />, value: 'B.Tech', label: 'CSE-AIML' },
+      ]);
+    });
   }, []);
 
-  const imgSrc = about.profileImage || '/images/profile.jpg';
+  const imgSrc = about.profileImage || aboutFallback.profileImage;
 
   return (
     <SectionWrapper id="about" title="About Me" subtitle="Get to know me better">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
+      <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
         <AnimatedSection direction="left">
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-30 group-hover:opacity-50 transition-opacity duration-500" />
-            <div className="relative aspect-square rounded-2xl overflow-hidden bg-bg-card border border-border">
+          <div className="relative group mx-auto max-w-md">
+            <div className="absolute inset-6 rounded-[2rem]" style={{ border: '1px solid var(--outline-variant)', opacity: 0.3 }} />
+            <div className="glass-panel relative aspect-square overflow-hidden rounded-[2rem]">
               {!imgError ? (
                 <img src={imgSrc} alt="Varshith Doli" className="w-full h-full object-cover object-top" onError={() => setImgError(true)} />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
-                  <span className="text-8xl font-bold gradient-text">VD</span>
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="text-8xl font-bold gradient-text text-glow">VD</span>
                 </div>
               )}
             </div>
@@ -49,19 +63,22 @@ export default function About() {
         <AnimatedSection direction="right">
           <div className="space-y-6">
             <div>
-              <h3 className="text-2xl font-bold text-text-primary mb-1">{about.name}</h3>
-              <p className="text-primary font-medium">{about.tagline}</p>
+              <p className="mb-3 text-xs font-medium uppercase" style={{ fontFamily: 'var(--font-mono)', letterSpacing: '0.12em', color: 'var(--text-tertiary)' }}>Profile</p>
+              <h3 className="text-3xl font-bold tracking-[-0.03em] mb-2 md:text-4xl" style={{ fontFamily: '"Playfair Display", Georgia, serif', color: 'var(--text-primary)' }}>{about.name}</h3>
+              <p className="font-medium" style={{ color: 'var(--primary)' }}>{about.tagline}</p>
             </div>
-            <p className="text-text-secondary leading-relaxed text-lg">{about.intro}</p>
+            <p className="text-text-secondary leading-8 text-lg">{about.intro}</p>
             <div className="grid grid-cols-2 gap-4 pt-4">
               {stats.map((stat, i) => (
-                <div key={i} className="flex items-center gap-3 p-4 bg-bg-card rounded-xl border border-border hover:border-primary/50 transition-all duration-300">
-                  <div className="p-2 bg-primary/10 rounded-lg text-primary text-lg">{stat.icon}</div>
+                <SpotlightCard key={i} className="rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1">
+                  <div className="relative z-10 flex items-center gap-3">
+                  <div className="p-2 rounded-xl text-lg" style={{ background: 'rgba(59,130,246,0.08)', color: 'var(--primary)' }}>{stat.icon}</div>
                   <div>
                     <p className="text-xl font-bold text-text-primary">{stat.value}</p>
                     <p className="text-xs text-text-muted">{stat.label}</p>
                   </div>
-                </div>
+                  </div>
+                </SpotlightCard>
               ))}
             </div>
           </div>

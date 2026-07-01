@@ -17,7 +17,9 @@ export default function AboutPage() {
         const d = data.data
         setForm({ intro: d.intro || '', tagline: d.tagline || '', email: d.email || '', github: d.github || '', linkedin: d.linkedin || '', twitter: d.twitter || '', location: d.location || '', resumeUrl: d.resumeUrl || '' })
         setCurrentImage(d.profileImage)
-      } catch {} finally { setLoading(false) }
+      } catch {
+        toast.error('Failed to load about content')
+      } finally { setLoading(false) }
     }
     fetch()
   }, [])

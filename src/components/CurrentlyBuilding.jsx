@@ -4,6 +4,7 @@ import { FaGithub, FaRocket } from 'react-icons/fa';
 import SectionWrapper from './ui/SectionWrapper';
 import AnimatedSection from './ui/AnimatedSection';
 import Badge from './ui/Badge';
+import SpotlightCard from './ui/SpotlightCard';
 import { fetchCurrentlyBuilding } from '../api/client';
 
 const statusColors = {
@@ -27,10 +28,11 @@ export default function CurrentlyBuilding() {
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((item, i) => (
           <AnimatedSection key={item._id || i} delay={i * 0.1}>
-            <motion.div whileHover={{ y: -4 }}
-              className="bg-bg-card rounded-xl border border-border p-5 hover:border-primary/50 transition-all duration-300 h-full flex flex-col">
+            <SpotlightCard as={motion.div} whileHover={{ y: -8 }}
+              className="rounded-2xl p-5 transition-all duration-300 h-full flex flex-col">
+              <div className="relative z-10 flex h-full flex-col">
               <div className="flex items-start justify-between mb-3">
-                <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                <div className="p-2 bg-secondary/10 rounded-xl text-secondary border border-secondary/20">
                   <FaRocket size={16} />
                 </div>
                 <span className={`text-xs font-medium capitalize ${statusColors[item.status] || 'text-text-muted'}`}>
@@ -47,7 +49,7 @@ export default function CurrentlyBuilding() {
                   <span>Progress</span>
                   <span>{item.progress}%</span>
                 </div>
-                <div className="w-full h-2 bg-bg-dark rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-white/8 rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${item.progress}%` }}
@@ -69,7 +71,8 @@ export default function CurrentlyBuilding() {
                   <FaGithub /> View Repository
                 </a>
               )}
-            </motion.div>
+              </div>
+            </SpotlightCard>
           </AnimatedSection>
         ))}
       </div>

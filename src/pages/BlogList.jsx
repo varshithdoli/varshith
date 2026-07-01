@@ -15,14 +15,14 @@ export default function BlogList() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-bg-dark text-text-primary">
+    <div className="page-shell min-h-screen bg-bg-dark text-text-primary">
       <Navbar />
       <main className="max-w-4xl mx-auto px-4 pt-28 pb-16">
         <div className="mb-8">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-primary transition-colors mb-4">
             <FaArrowLeft size={12} /> Back to Portfolio
           </Link>
-          <h1 className="text-4xl font-bold gradient-text">Blog</h1>
+          <h1 className="text-4xl font-bold gradient-text text-glow">Blog</h1>
           <p className="text-text-secondary mt-2">Thoughts, tutorials, and learnings</p>
         </div>
 
@@ -40,7 +40,7 @@ export default function BlogList() {
             {blogs.map((blog, i) => (
               <motion.div key={blog._id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}>
                 <Link to={`/blog/${blog.slug}`} className="block group">
-                  <div className="bg-bg-card rounded-xl border border-border p-6 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+                  <div className="glass-panel rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
                     <div className="flex gap-6">
                       {blog.coverImage && (
                         <div className="hidden sm:block w-40 h-28 rounded-lg overflow-hidden shrink-0">

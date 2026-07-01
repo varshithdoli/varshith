@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import toast from 'react-hot-toast'
-import { Lock, Mail, Eye, EyeOff } from 'lucide-react'
+import { Lock, Mail, Eye, EyeOff, ArrowRight } from 'lucide-react'
 
 export default function Login() {
   const { login } = useAuth()
@@ -28,44 +28,62 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)] p-4">
-      <div className="w-full max-w-sm">
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden" style={{ background: 'var(--bg-primary)' }}>
+      {/* Background ambient glows */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div style={{
+          position: 'absolute', top: '20%', left: '30%', width: '500px', height: '500px',
+          background: 'radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%)',
+          filter: 'blur(100px)',
+        }} />
+        <div style={{
+          position: 'absolute', bottom: '20%', right: '20%', width: '400px', height: '400px',
+          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%)',
+          filter: 'blur(80px)',
+        }} />
+      </div>
+
+      <div className="w-full max-w-sm relative z-10">
+        {/* Logo & Header */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-xl shadow-purple-500/25">
-            <Lock size={28} className="text-white" />
+          <div className="w-16 h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center relative" style={{ background: 'var(--gradient-accent)', boxShadow: '0 8px 30px rgba(124, 58, 237, 0.3)' }}>
+            <Lock size={26} className="text-white" />
           </div>
-          <h1 className="text-2xl font-bold">Admin Login</h1>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">Portfolio CMS Dashboard</p>
+          <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>Welcome Back</h1>
+          <p className="text-sm mt-2" style={{ color: 'var(--text-secondary)' }}>Sign in to your portfolio CMS</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl p-6 space-y-4">
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="glass-card p-7 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">Email</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)', letterSpacing: '0.08em' }}>Email</label>
             <div className="relative">
-              <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" />
+              <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} />
               <input
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="admin@email.com"
-                className="w-full pl-9 pr-4 py-2.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)] text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-full pl-10 pr-4 py-3 rounded-xl text-sm"
+                style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', color: 'var(--text-primary)', outline: 'none' }}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">Password</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)', letterSpacing: '0.08em' }}>Password</label>
             <div className="relative">
-              <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" />
+              <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} />
               <input
                 type={showPass ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-10 py-2.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-color)] text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-full pl-10 pr-11 py-3 rounded-xl text-sm"
+                style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', color: 'var(--text-primary)', outline: 'none' }}
               />
-              <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-                {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+              <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer" style={{ color: 'var(--text-muted)' }}>
+                {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
             </div>
           </div>
@@ -73,11 +91,15 @@ export default function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
+            className="btn-primary w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm"
           >
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading ? 'Signing in...' : <><span>Sign In</span><ArrowRight size={15} /></>}
           </button>
         </form>
+
+        <p className="text-center text-xs mt-6" style={{ color: 'var(--text-muted)' }}>
+          Portfolio CMS • Varshith Doli
+        </p>
       </div>
     </div>
   )

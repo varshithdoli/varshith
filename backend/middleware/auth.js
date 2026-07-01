@@ -9,7 +9,7 @@ const protect = async (req, res, next) => {
   }
 
   if (!token) {
-    return res.status(401).json({ success: false, message: 'Not authorized — no token provided' });
+    return res.status(401).json({ success: false, message: 'Not authorized - no token provided' });
   }
 
   try {
@@ -21,7 +21,7 @@ const protect = async (req, res, next) => {
     }
 
     next();
-  } catch (err) {
+  } catch {
     return res.status(401).json({ success: false, message: 'Token invalid or expired' });
   }
 };

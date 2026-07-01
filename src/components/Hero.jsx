@@ -1,104 +1,148 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt, FaArrowRight, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 import { fetchAbout } from '../api/client';
-import Button from './ui/Button';
-
-// Static fallback
-const fallback = {
-  name: 'Varshith Doli',
-  tagline: 'AI/ML Enthusiast | Full Stack Developer | Problem Solver',
-  location: 'Mahabubabad, India',
-  github: 'https://github.com/varshithdoli',
-  linkedin: 'https://www.linkedin.com/in/varshith-doli-a85286291/',
-  resumeUrl: 'https://drive.google.com/file/d/1lwEdZEBxAcb6gKCNP16WGH_m0Ux3RkNy/view?usp=sharing',
-};
+import { aboutFallback } from '../data/staticContent';
 
 export default function Hero() {
-  const [about, setAbout] = useState(fallback);
+  const [about, setAbout] = useState(aboutFallback);
 
   useEffect(() => {
     fetchAbout().then(d => {
-      if (d) setAbout({ ...fallback, ...d, name: 'Varshith Doli' });
+      if (d) setAbout({ ...aboutFallback, ...d, name: aboutFallback.name });
     }).catch(() => {});
   }, []);
 
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToProjects = () => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/15 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-primary-light/10 rounded-full blur-[80px] animate-pulse" style={{ animationDelay: '2s' }} />
-        <div className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(99,102,241,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.3) 1px, transparent 1px)',
-            backgroundSize: '60px 60px'
-          }}
-        />
+    <section id="hero" className="relative w-full overflow-hidden">
+      {/* Purple ambient glow */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div style={{
+          position: 'absolute',
+          top: '20%',
+          left: '45%',
+          width: '600px',
+          height: '600px',
+          background: 'radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, rgba(139, 92, 246, 0.06) 40%, transparent 70%)',
+          filter: 'blur(100px)',
+          transform: 'translate(-50%, -50%)',
+        }} />
+        <div style={{
+          position: 'absolute',
+          bottom: '10%',
+          right: '10%',
+          width: '400px',
+          height: '400px',
+          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%)',
+          filter: 'blur(80px)',
+        }} />
       </div>
+      <div className="relative z-10 mx-auto flex min-h-[90vh] max-w-[1440px] flex-col items-center justify-between gap-12 px-6 py-40 md:flex-row md:gap-16 md:px-16">
 
-      {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-8">
-          <span className="w-2 h-2 bg-secondary rounded-full animate-pulse-dot" />
-          <span className="text-sm text-primary-light font-medium">Open to opportunities</span>
+        {/* ── Left: Text Content ──────────────────────────────── */}
+        <motion.div
+          className="z-10 flex flex-1 flex-col items-center gap-6 text-center md:items-start md:text-left"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="glass-pill inline-flex items-center gap-3 rounded-full px-5 py-2.5"
+          >
+            <span className="material-symbols-outlined text-[18px]" style={{ color: 'var(--primary)' }}>verified</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', lineHeight: '16px', letterSpacing: '0.08em', fontWeight: 500, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
+              AI/ML Enthusiast & Developer
+            </span>
+          </motion.div>
+
+          {/* Name Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+            className="max-w-[650px]"
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              fontSize: 'clamp(52px, 6vw, 80px)',
+              lineHeight: '1.05',
+              letterSpacing: '-0.02em',
+              fontWeight: 700,
+              color: 'var(--text-primary)',
+            }}
+          >
+            Varshith<br />
+            <span style={{ color: 'var(--primary)', fontStyle: 'italic', fontWeight: 500 }}>Doli</span>
+          </motion.h1>
+
+          {/* Tagline */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="max-w-[500px]"
+            style={{
+              fontFamily: 'var(--font-body)',
+              fontSize: '17px',
+              lineHeight: '28px',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {about.tagline}. Building impactful real-world applications with depth and dimension.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="flex gap-4 pt-4"
+          >
+            <button
+              onClick={scrollToProjects}
+              className="glass-button group flex items-center gap-3 rounded-full px-7 py-3.5 cursor-pointer"
+              style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', fontWeight: 500, color: 'var(--primary)', textTransform: 'uppercase' }}
+            >
+              Explore Work
+              <span className="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+            </button>
+            <button
+              onClick={() => window.open(about.resumeUrl || aboutFallback.resumeUrl, '_blank')}
+              className="glass-pill flex items-center gap-3 rounded-full px-7 py-3.5 transition-colors hover:bg-white/6 cursor-pointer"
+              style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', fontWeight: 500, color: 'var(--text-primary)', textTransform: 'uppercase' }}
+            >
+              <span className="material-symbols-outlined text-[18px] opacity-60">description</span>
+              Resume
+            </button>
+          </motion.div>
         </motion.div>
 
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-lg md:text-xl text-text-secondary mb-4">
-          Hello, I&apos;m
-        </motion.p>
-
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6">
-          <span className="gradient-text">{about.name}</span>
-        </motion.h1>
-
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-xl md:text-2xl text-text-secondary font-medium mb-4">
-          {about.tagline}
-        </motion.p>
-
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex items-center justify-center gap-2 text-text-muted mb-10">
-          <FaMapMarkerAlt className="text-primary" />
-          {about.location}
-        </motion.p>
-
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-12">
-          <Button variant="primary" size="lg" href={about.resumeUrl || fallback.resumeUrl} icon={<FaExternalLinkAlt />}>
-            View Resume
-          </Button>
-          <Button variant="outline" size="lg" onClick={scrollToContact} icon={<FaArrowRight />}>
-            Contact Me
-          </Button>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex items-center justify-center gap-4">
-          <a href={about.github || fallback.github} target="_blank" rel="noopener noreferrer"
-            className="p-3 bg-bg-card border border-border rounded-xl text-text-secondary hover:text-primary hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
-            <FaGithub size={22} />
-          </a>
-          <a href={about.linkedin || fallback.linkedin} target="_blank" rel="noopener noreferrer"
-            className="p-3 bg-bg-card border border-border rounded-xl text-text-secondary hover:text-primary hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
-            <FaLinkedin size={22} />
-          </a>
+        {/* ── Right: 3D Avatar ────────────────────────────────── */}
+        <motion.div
+          className="flex flex-1 items-center justify-center"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          <div className="relative z-10 w-full max-w-[520px]">
+            <img
+              src="/images/avatar-3d.png"
+              alt="Varshith Doli - 3D Avatar"
+              className="h-full w-full object-cover transition-transform duration-1000 hover:scale-105"
+              style={{
+                maskImage: 'radial-gradient(ellipse 85% 80% at 50% 45%, black 50%, transparent 100%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 85% 80% at 50% 45%, black 50%, transparent 100%)',
+              }}
+            />
+          </div>
         </motion.div>
       </div>
-
-      <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2" animate={{ y: [0, 10, 0] }} transition={{ duration: 2, repeat: Infinity }}>
-        <div className="w-6 h-10 border-2 border-text-muted rounded-full flex justify-center">
-          <motion.div className="w-1.5 h-3 bg-primary rounded-full mt-2" animate={{ opacity: [1, 0, 1], y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }} />
-        </div>
-      </motion.div>
     </section>
   );
 }

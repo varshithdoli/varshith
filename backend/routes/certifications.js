@@ -6,7 +6,7 @@ const { uploadToB2, deleteFromB2 } = require('../middleware/upload');
 const Certification = require('../models/Certification');
 const crudFactory = require('../controllers/crudFactory');
 
-const { getAll, getOne, remove } = crudFactory(Certification, { defaultSort: { order: 1, createdAt: -1 } });
+const { getAll, getOne } = crudFactory(Certification, { defaultSort: { order: 1, createdAt: -1 } });
 
 router.get('/', getAll);
 router.get('/:id', getOne);

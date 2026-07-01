@@ -1,124 +1,35 @@
 @import "tailwindcss";
+@import "./app/globals.css";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
+/* ── Tailwind v4 Theme Tokens ──────────────────────────────────
+   Maps CSS custom properties from tokens.css to Tailwind's
+   theme so utility classes like bg-bg-dark, text-primary, etc.
+   actually generate styles.
+   ─────────────────────────────────────────────────────────── */
 @theme {
-  --color-primary: #6366F1;
-  --color-primary-light: #818CF8;
-  --color-primary-dark: #4F46E5;
-  --color-secondary: #22C55E;
-  --color-secondary-light: #4ADE80;
-  --color-secondary-dark: #16A34A;
-  --color-bg-dark: #0F172A;
-  --color-bg-card: #1E293B;
-  --color-bg-card-hover: #334155;
-  --color-text-primary: #E2E8F0;
-  --color-text-secondary: #94A3B8;
-  --color-text-muted: #64748B;
-  --color-border: #334155;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
+  /* ── Background Colors ── */
+  --color-bg-dark: var(--surface-base);
+  --color-bg-card: var(--glass-surface);
+  --color-bg-card-hover: var(--glass-hover);
 
-@layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+  /* ── Brand Colors ── */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-dim);
 
-  html {
-    scroll-behavior: smooth;
-  }
+  --color-secondary: var(--secondary);
+  --color-secondary-light: var(--primary-fixed);
+  --color-secondary-dark: var(--on-primary);
 
-  body {
-    font-family: var(--font-sans);
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-primary);
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
+  /* ── Text Colors ── */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-tertiary);
+  --color-text-inverse: var(--text-inverse);
 
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
+  /* ── Border ── */
+  --color-border: var(--glass-border);
 
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg-dark);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-primary);
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-primary-light);
-  }
-
-  ::selection {
-    background: var(--color-primary);
-    color: white;
-  }
-}
-
-@layer utilities {
-  .gradient-text {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .glow {
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3), 0 0 60px rgba(99, 102, 241, 0.1);
-  }
-
-  .glow-green {
-    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3), 0 0 60px rgba(34, 197, 94, 0.1);
-  }
-
-  .glass {
-    background: rgba(30, 41, 59, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(99, 102, 241, 0.15);
-  }
-
-  .gradient-border {
-    position: relative;
-    background: var(--color-bg-card);
-    border-radius: 1rem;
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-pulse-dot {
-    animation: pulseDot 2s ease-in-out infinite;
-  }
-
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.5); }
-}
-
-@keyframes borderGlow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  /* ── Signal ── */
+  --color-signal-white: #ffffff;
+  --color-signal-dim: #d4d4d4;
 }

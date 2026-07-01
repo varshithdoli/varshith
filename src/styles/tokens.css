@@ -1,0 +1,144 @@
+:root {
+  /* ── Surface / Dark Palette ─────────────────────────────────── */
+  --surface-lowest: #040609;
+  --surface-base: #06090f;
+  --surface-container-low: #0c1018;
+  --surface-container: #10141e;
+  --surface-container-high: #181d2a;
+  --surface-container-highest: #212636;
+  --surface-bright: #282e3e;
+
+  /* ── Text ───────────────────────────────────────────────────── */
+  --text-primary: #e2e4ea;
+  --text-secondary: #9ca3af;
+  --text-tertiary: #6b7280;
+  --text-inverse: #06090f;
+
+  /* ── Primary Blue ───────────────────────────────────────────── */
+  --primary: #3b82f6;
+  --primary-container: #2563eb;
+  --primary-dim: #93bbfd;
+  --primary-fixed: #dbeafe;
+  --on-primary: #1e3a5f;
+  --on-primary-container: #172554;
+
+  /* ── Secondary ──────────────────────────────────────────────── */
+  --secondary: #94a3b8;
+  --secondary-container: #334155;
+  --on-secondary: #1e293b;
+
+  /* ── Tertiary / Accent ──────────────────────────────────────── */
+  --tertiary: #f59e0b;
+  --tertiary-container: #b45309;
+  --on-tertiary: #451a03;
+
+  /* ── Error ──────────────────────────────────────────────────── */
+  --error: #fca5a5;
+  --error-container: #7f1d1d;
+
+  /* ── Outline ────────────────────────────────────────────────── */
+  --outline: #6b7280;
+  --outline-variant: #374151;
+
+  /* ── Glass ──────────────────────────────────────────────────── */
+  --glass-surface: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-hover: rgba(255, 255, 255, 0.04);
+  --glass-hover-border: rgba(255, 255, 255, 0.12);
+
+  /* ── Typography ─────────────────────────────────────────────── */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --text-hero: 64px;
+  --text-title: 44px;
+  --text-section: 36px;
+  --text-body: 16px;
+  --text-label: 12px;
+  --text-micro: 10px;
+
+  --leading-display: 1.12;
+  --leading-title: 1.22;
+  --leading-section: 1.08;
+  --leading-body: 1.75;
+  --leading-label: 1.33;
+
+  --tracking-display: -0.03em;
+  --tracking-title: -0.02em;
+  --tracking-section: -0.01em;
+  --tracking-body: 0;
+  --tracking-label: 0.05em;
+
+  /* ── Layout ─────────────────────────────────────────────────── */
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --grid-margin: clamp(24px, 5vw, 64px);
+  --max-width: 1440px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+  --space-24: 160px;
+  --section-padding-y: var(--space-24);
+
+  /* ── Motion ─────────────────────────────────────────────────── */
+  --ease-precision-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-reveal: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+
+  --duration-reveal-up: 700ms;
+  --duration-reveal-fade: 900ms;
+  --duration-panel-slide: 600ms;
+  --duration-reduced: 500ms;
+
+  /* ── Z-index ────────────────────────────────────────────────── */
+  --z-noise: 2147483000;
+  --z-cursor: 2147483200;
+  --z-transition: 2147483100;
+  --z-nav: 100;
+
+  /* ── Misc ────────────────────────────────────────────────────── */
+  --nav-blur: 20px;
+  --noise-opacity: 0.025;
+  --noise-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-hero: 64px;
+    --text-title: 52px;
+    --text-section: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --text-hero: 72px;
+    --text-title: 56px;
+    --text-section: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-columns: 4;
+    --grid-gutter: 16px;
+    --grid-margin: 24px;
+    --section-padding-y: var(--space-12);
+    --text-hero: 48px;
+    --text-title: 28px;
+    --text-section: 28px;
+    --text-body: 15px;
+  }
+}

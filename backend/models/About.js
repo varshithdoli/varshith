@@ -45,10 +45,13 @@ AboutSchema.statics.getOrCreate = async function () {
   let about = await this.findOne();
   if (!about) {
     about = await this.create({
-      intro: 'I build intelligent systems that solve real-world problems using AI and full stack technologies.',
-      tagline: 'Full Stack Developer | AI/ML Enthusiast',
-      email: 'varshithdoli@gmail.com',
-      location: 'India',
+      intro: 'A driven B.Tech student with strong analytical and problem-solving skills, hands-on experience in AI/ML and web development, and a passion for building impactful real-world applications. Experienced in collaborative development, leadership, and continuously learning emerging technologies.',
+      tagline: 'AI/ML Enthusiast | Full Stack Developer | Problem Solver',
+      email: 'dolivarshith01@gmail.com',
+      github: 'https://github.com/varshithdoli',
+      linkedin: 'https://www.linkedin.com/in/varshith-doli-a85286291/',
+      resumeUrl: 'https://drive.google.com/file/d/1lwEdZEBxAcb6gKCNP16WGH_m0Ux3RkNy/view?usp=sharing',
+      location: 'Mahabubabad, India',
     });
   }
   return about;

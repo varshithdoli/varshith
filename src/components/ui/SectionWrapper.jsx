@@ -2,26 +2,77 @@ import { motion } from 'framer-motion';
 
 export default function SectionWrapper({ id, title, subtitle, children, className = '' }) {
   return (
-    <section id={id} className={`py-20 px-4 md:px-8 lg:px-16 ${className}`}>
-      <div className="max-w-7xl mx-auto">
+    <section id={id} className={`relative py-24 px-4 md:px-8 lg:px-16 ${className}`}>
+      {/* Ambient glow behind section */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div style={{
+          position: 'absolute',
+          top: '10%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '70%',
+          height: '50%',
+          background: 'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.06), transparent 70%)',
+          filter: 'blur(80px)',
+        }} />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto">
         {title && (
           <motion.div
-            className="text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6 }}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              width: '100%',
+              marginBottom: '64px',
+            }}
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-              <span className="gradient-text">{title}</span>
+            <p style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '11px',
+              fontWeight: 500,
+              textTransform: 'uppercase',
+              letterSpacing: '0.15em',
+              color: 'var(--text-tertiary)',
+              marginBottom: '16px',
+              textAlign: 'center',
+            }}>
+              {id || 'section'}
+            </p>
+            <h2 style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              fontSize: 'clamp(32px, 4vw, 52px)',
+              fontWeight: 700,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.15,
+              color: 'var(--text-primary)',
+              marginBottom: '16px',
+              textAlign: 'center',
+            }}>
+              {title}
             </h2>
             {subtitle && (
-              <p className="text-text-secondary text-lg max-w-2xl mx-auto">
+              <p style={{
+                fontSize: '17px',
+                lineHeight: '28px',
+                color: 'var(--text-secondary)',
+                maxWidth: '540px',
+                textAlign: 'center',
+              }}>
                 {subtitle}
               </p>
             )}
-            <div className="mt-6 flex justify-center">
-              <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary rounded-full" />
+            <div style={{ marginTop: '24px' }}>
+              <div style={{
+                height: '1px',
+                width: '80px',
+                background: 'linear-gradient(to right, transparent, rgba(124, 58, 237, 0.4), transparent)',
+              }} />
             </div>
           </motion.div>
         )}
